@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ username }} · Portfolio{% endblock %}
+{% block content %}
+<section class="market-head">
+  <h1>Portfolio: <span id="pf-user">{{ username }}</span></h1>
+  <div class="status-line"><a href="/" class="btn btn-sm">← Αγορά</a></div>
+</section>
+
+<div class="kpi-grid" id="kpi-grid">
+  <div class="kpi"><span class="kpi-label">Διαθέσιμο {{ currency }}</span><span class="kpi-val" id="kpi-fiat">—</span></div>
+  <div class="kpi"><span class="kpi-label">Αξία Crypto</span><span class="kpi-val" id="kpi-crypto">—</span></div>
+  <div class="kpi"><span class="kpi-label">Συνολική Αξία</span><span class="kpi-val" id="kpi-total">—</span></div>
+  <div class="kpi"><span class="kpi-label">Μη πραγμ. P&L (ανοιχτές)</span><span class="kpi-val" id="kpi-pnl">—</span></div>
+  <div class="kpi"><span class="kpi-label">Realized P&L (κλεισμένα)</span><span class="kpi-val" id="kpi-realized">—</span></div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Κατανομή Χαρτοφυλακίου</h2>
+  <div class="alloc-wrap">
+    <svg id="alloc-chart" viewBox="0 0 180 180" width="180" height="180"></svg>
+    <div id="alloc-legend" class="legend"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Holdings</h2>
+  <table class="market-table">
+    <thead><tr>
+      <th>Νόμισμα</th><th class="num">Ποσότητα</th><th class="num">Μέση Τιμή</th>
+      <th class="num">Τρέχουσα</th><th class="num">Αξία</th><th class="num">P&L</th>
+    </tr></thead>
+    <tbody id="holdings-body"><tr><td colspan="6" class="muted center">Φόρτωση…</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Ιστορικό Συναλλαγών</h2>
+  <table class="market-table">
+    <thead><tr>
+      <th>Ημ/νία</th><th>Τύπος</th><th>Νόμισμα</th>
+      <th class="num">Ποσότητα</th><th class="num">Μέση Τιμή</th>
+      <th class="num">Slippage</th><th class="num">Προμήθεια</th><th class="num">Σύνολο</th>
+      <th class="num">P/L</th>
+    </tr></thead>
+    <tbody id="txn-body"><tr><td colspan="9" class="muted center">—</td></tr></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.CURRENCY = "{{ currency }}"; window.USERNAME = "{{ username }}";</script>
+<script src="/static/portfolio.js?v={{ static_ver }}"></script>
+{% endblock %}

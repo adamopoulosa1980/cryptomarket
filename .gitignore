@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data & logs (don't commit runtime portfolios, price DB, or logs)
+data/
+*.log
+
+# Env / tooling
+.venv/
+venv/
+.env
+.idea/
+.vscode/

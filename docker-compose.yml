@@ -1,0 +1,23 @@
+services:
+  cryptomarket:
+    build: .
+    image: cryptomarket:latest
+    container_name: cryptomarket
+    ports:
+      - "8000:8000"
+    environment:
+      MARKET_PROVIDER: binance       # real bid/ask + order-book depth
+      FIAT_CURRENCY: EUR
+      TOP_N_COINS: "200"
+      POLL_INTERVAL_SECONDS: "20"
+      INITIAL_FIAT_BALANCE: "10000"
+      SEED_USERS: "user1,user2,user3"
+      FEE_BPS: "10"                   # 0.10% taker fee per trade
+      DEPTH_LEVELS: "20"             # order-book levels per side
+      # COINGECKO_API_KEY: ""   # optional CoinGecko demo/pro key (provider=coingecko)
+    volumes:
+      - cryptomarket-data:/app/data   # persist portfolios across restarts
+    restart: unless-stopped
+
+volumes:
+  cryptomarket-data:

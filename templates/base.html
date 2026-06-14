@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Crypto Market{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ static_ver }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">⬡ Crypto<span>Market</span></a>
+    <nav>
+      <a href="/">Αγορά</a>
+      <a href="/overview">Επισκόπηση</a>
+      <a href="/docs" target="_blank">API Docs</a>
+    </nav>
+    <div class="user-switch">
+      <label>Χρήστης:
+        <select id="user-select">
+          {% for u in users %}<option value="{{ u }}">{{ u }}</option>{% endfor %}
+        </select>
+      </label>
+      <a id="go-portfolio" class="btn btn-sm">Portfolio →</a>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <span>Δεδομένα: {{ provider|default('coingecko')|capitalize }} · Νόμισμα: {{ currency }}</span>
+    <span id="footer-status"></span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

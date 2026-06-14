@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Επισκόπηση · Crypto Market{% endblock %}
+{% block content %}
+<section class="market-head">
+  <h1>Επισκόπηση Όλων των Χρηστών</h1>
+  <div class="status-line">
+    <span id="ov-updated">—</span>
+    <span class="dot">·</span>
+    <span>Αυτόματη ανανέωση κάθε <strong>15s</strong></span>
+    <span id="ov-stale" class="badge badge-warn" hidden>STALE</span>
+  </div>
+</section>
+
+<div class="kpi-grid">
+  <div class="kpi"><span class="kpi-label">Συνολική Αξία (όλοι)</span><span class="kpi-val" id="kpi-value">—</span></div>
+  <div class="kpi"><span class="kpi-label">Συνολική Απόδοση (vs κεφάλαιο)</span><span class="kpi-val" id="kpi-return">—</span></div>
+  <div class="kpi"><span class="kpi-label">Realized P&L (κλεισμένα)</span><span class="kpi-val" id="kpi-realized">—</span></div>
+  <div class="kpi"><span class="kpi-label">Μη πραγμ. P&L (ανοιχτές)</span><span class="kpi-val" id="kpi-pnl">—</span></div>
+  <div class="kpi"><span class="kpi-label">Επενδυμένα</span><span class="kpi-val" id="kpi-invested">—</span></div>
+  <div class="kpi"><span class="kpi-label">Ενεργοί Χρήστες</span><span class="kpi-val" id="kpi-users">—</span></div>
+</div>
+
+<div class="card">
+  <div class="chart-head">
+    <h2 class="card-title">Πορεία Αξίας (normalized = 100 στην έναρξη παρακολούθησης)</h2>
+    <span class="muted chart-hint">○ Αγορά · ● Πώληση (<span class="up">πράσινο</span> κέρδος / <span class="down">κόκκινο</span> ζημία) · hover για realized P/L</span>
+  </div>
+  <div id="chart-wrap" class="chart-wrap">
+    <svg id="chart" preserveAspectRatio="none"></svg>
+    <div id="chart-tip" class="chart-tip" hidden></div>
+  </div>
+  <div id="legend" class="legend"></div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Κατάταξη Χαρτοφυλακίων</h2>
+  <table class="market-table">
+    <thead><tr>
+      <th>Χρήστης</th><th class="num">Αξία Έναρξης</th><th class="num">Τρέχουσα Αξία</th>
+      <th class="num">Απόδοση</th><th class="actions-col"></th>
+    </tr></thead>
+    <tbody id="rank-body"><tr><td colspan="5" class="muted center">Φόρτωση…</td></tr></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.CURRENCY = "{{ currency }}";</script>
+<script src="/static/overview.js?v={{ static_ver }}"></script>
+{% endblock %}

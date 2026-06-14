@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data & logs (don't bake test portfolios / logs into the image)
+data/
+*.log
+
+# Env / tooling
+.venv/
+venv/
+.env
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Project meta not needed at runtime
+README.md
+run.ps1

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ coin_id }} · Crypto Market{% endblock %}
+{% block content %}
+<section class="market-head">
+  <h1>📈 <span id="coin-title">{{ coin_id }}</span></h1>
+  <div class="status-line">
+    <a href="/" class="btn btn-sm">← Αγορά</a>
+    <span class="dot">·</span>
+    <span>Τρέχουσα: <strong id="coin-price">—</strong></span>
+    <span id="coin-untracked" class="badge badge-warn" hidden>εκτός top-N</span>
+  </div>
+</section>
+
+<div class="card">
+  <div class="chart-head">
+    <h2 class="card-title">Ιστορικό Τιμής ({{ currency }})</h2>
+    <div class="range-filter" id="range-filter">
+      <button data-range="1h">1ω</button>
+      <button data-range="24h">24ω</button>
+      <button data-range="all">Όλα</button>
+    </div>
+  </div>
+  <span class="muted chart-hint" style="padding:0 14px">▲ Αγορά · ▼ Πώληση (χρώμα ανά χρήστη) · hover για λεπτομέρειες</span>
+  <div id="chart-wrap" class="chart-wrap">
+    <svg id="chart" preserveAspectRatio="none"></svg>
+    <div id="chart-tip" class="chart-tip" hidden></div>
+  </div>
+  <div id="legend" class="legend"></div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Συναλλαγές σε αυτό το coin</h2>
+  <table class="market-table">
+    <thead><tr>
+      <th>Ημ/νία</th><th>Χρήστης</th><th>Τύπος</th>
+      <th class="num">Ποσότητα</th><th class="num">Τιμή</th><th class="num">Σύνολο</th>
+      <th>Αιτιολογικό</th>
+    </tr></thead>
+    <tbody id="trades-body"><tr><td colspan="7" class="muted center">Φόρτωση…</td></tr></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.CURRENCY = "{{ currency }}";
+  window.COIN_ID = "{{ coin_id }}";
+</script>
+<script src="/static/coin.js?v={{ static_ver }}"></script>
+{% endblock %}

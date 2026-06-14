@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Αγορά · Crypto Market{% endblock %}
+{% block content %}
+<section class="market-head">
+  <h1>Ζωντανές Τιμές Crypto</h1>
+  <div class="status-line">
+    <span id="last-updated">—</span>
+    <span class="dot">·</span>
+    <span>Ανανέωση κάθε <strong>{{ poll_interval }}s</strong> (όριο API)</span>
+    <span class="dot">·</span>
+    <span id="countdown"></span>
+    <span id="stale-badge" class="badge badge-warn" hidden>STALE</span>
+  </div>
+</section>
+
+<div class="card">
+  <table class="market-table" id="market-table">
+    <thead>
+      <tr>
+        <th>#</th><th>Νόμισμα</th><th class="num">Τιμή ({{ currency }})</th>
+        <th class="num">Bid<span class="th-sub">πώληση</span></th>
+        <th class="num">Ask<span class="th-sub">αγορά</span></th>
+        <th class="num">24ω</th><th class="num">Tick</th><th class="num" id="cap-header">Market Cap</th>
+        <th class="actions-col">Συναλλαγή</th>
+      </tr>
+    </thead>
+    <tbody id="market-body">
+      <tr><td colspan="9" class="muted center">Φόρτωση…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Trade modal -->
+<div id="trade-modal" class="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">×</button>
+    <h2 id="trade-title">Συναλλαγή</h2>
+    <div class="trade-meta">
+      <span>Χρήστης: <strong id="trade-user"></strong></span>
+      <span>Ask (αγορά): <strong id="trade-ask"></strong></span>
+      <span>Bid (πώληση): <strong id="trade-bid"></strong></span>
+      <span>Προμήθεια: <strong id="trade-fee-rate"></strong></span>
+    </div>
+    <div class="seg">
+      <button class="seg-btn active" data-side="BUY" id="seg-buy">Αγορά</button>
+      <button class="seg-btn" data-side="SELL" id="seg-sell">Πώληση</button>
+    </div>
+    <div class="trade-inputs">
+      <label>Τύπος εισόδου
+        <select id="trade-mode">
+          <option value="amount">Ποσό ({{ currency }})</option>
+          <option value="quantity">Ποσότητα (coins)</option>
+        </select>
+      </label>
+      <label id="value-label">Ποσό σε {{ currency }}
+        <input type="number" id="trade-value" min="0" step="any" placeholder="π.χ. 500">
+      </label>
+      <div class="est" id="trade-est"></div>
+    </div>
+    <div class="modal-err" id="trade-err" hidden></div>
+    <button class="btn btn-primary btn-block" id="trade-submit">Εκτέλεση</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.CURRENCY = "{{ currency }}"; window.POLL = {{ poll_interval }};</script>
+<script src="/static/app.js?v={{ static_ver }}"></script>
+{% endblock %}
